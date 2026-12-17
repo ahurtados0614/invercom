@@ -1,9 +1,19 @@
 
 # ==========================================
-# DEPENDENCIAS
+# COMPOSER
 # ==========================================
 /vendor/
-/node_modules/
+
+# ==========================================
+# DRUPAL CORE Y DEPENDENCIAS CONTRIB
+# ==========================================
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+/drush/Commands/contrib/
+/recipes/
 
 # ==========================================
 # DRUPAL - ARCHIVOS GENERADOS
@@ -14,12 +24,10 @@
 # ==========================================
 # CONFIGURACIONES LOCALES
 # ==========================================
+/web/sites/*/settings.php
 /web/sites/*/settings.local.php
 /web/sites/*/services.local.yml
 /web/sites/development.services.yml
-
-# Configuración principal (se administra por ambiente)
-/web/sites/*/settings.php
 
 # ==========================================
 # VARIABLES DE ENTORNO Y CREDENCIALES
@@ -29,7 +37,7 @@
 !.env.example
 
 # ==========================================
-# ARCHIVOS TEMPORALES Y CACHÉ
+# TEMPORALES Y CACHÉ
 # ==========================================
 /tmp/
 /temp/
@@ -62,8 +70,9 @@ Thumbs.db
 desktop.ini
 
 # ==========================================
-# FRONTEND
+# NODE / FRONTEND
 # ==========================================
+/node_modules/
 npm-debug.log*
 yarn-debug.log*
 
