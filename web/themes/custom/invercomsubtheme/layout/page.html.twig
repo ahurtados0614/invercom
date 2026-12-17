@@ -1,0 +1,238 @@
+{#
+/**
+ * @file
+ * Theme override to display a single page for Invercom Subtheme.
+ */
+#}
+
+<!-- header -->
+<header class="header-area header-three">
+  
+  {# Región de la barra superior (Redes sociales y contactos) #}
+  {% if page.top_bar %}
+    {{ page.top_bar }}
+  {% endif %}
+
+  <div id="header-sticky" class="menu-area">
+    <div class="container-fluid">
+      <div class="second-menu">
+        <div class="row align-items-center">
+          
+          {# Logotipo #}          
+          <div class="col-xl-2 col-lg-2 line-logo">
+            <div class="logo">
+              {{ page.site_branding }}
+            </div>
+          </div>
+
+          {# Menú Principal / Navegación #}
+        <div class="col-xl-8 col-lg-8">
+          <div class="main-menu text-right text-xl-right">
+            {# Renderizamos la región directamente sin la etiqueta <nav id="mobile-menu"> exterior #}
+            {{ page.primary_menu }}
+          </div>
+        </div>
+
+        
+          {# Icono de búsqueda / Acciones adicionales #}
+          <div class="col-xl-2 col-lg-2 text-right d-none d-lg-block text-right text-xl-right">
+            <div class="login">
+              <ul>
+                <li><a href="#" class="menu-tigger"><i class="fa fa-search"></i></a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="mobile-menu"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- header-end -->
+
+{# Offcanvas-area (Menú lateral deslizable y buscador global si aplica) #}
+<div class="offcanvas-menu">
+  <span class="menu-close"><i class="fas fa-times"></i></span>
+  <form role="search" action="/search/node" accept-charset="UTF-8" method="get" id="search-block-form" class="searchform" >
+            <input title="Escriba lo que quiere buscar." data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys">
+            <button><i class="fa fa-search" style="color: #fff;"></i></button>
+        </form>
+  {{ page.header }}
+  <!--menulateral-->
+
+  <div id="cssmenu3" class="menu-one-page-menu-container">
+    <ul class="menu">
+      {% for item in offcanvas_menu %}
+      <li class="menu-item menu-item-type-custom menu-item-object-custom">
+        <a href="{{ item.url }}"
+           {% if item.in_active_trail %}class="active"{% endif %}>
+          {{ item.title }}
+        </a>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+
+  <!--fin menu lateral-->
+</div>
+<div class="offcanvas-overly"></div>
+
+<!-- main-area -->
+<main>
+  <a id="main-content" tabindex="-1"></a>
+  {# 0. custom_title / Título Personalizado #}
+    {% if page.custom_title %}
+      {{ page.custom_title }}
+    {% endif %}
+  {# Mensajes del sistema y ayudas requeridas por Drupal de forma predeterminada #}
+  {% if page.help or page.highlighted %}
+    <div class="container mt-3">
+      {{ page.help }}
+      {{ page.highlighted }}
+    </div>
+  {% endif %}
+
+  {# Breadcrumbs #}
+  {% if page.breadcrumb %}
+    <div class="container">
+      {{ page.breadcrumb }}
+    </div>
+  {% endif %}
+
+  {# Si existe una barra lateral para páginas internas #}
+  {% if page.sidebar %}
+    <div class="container py-5">
+      <div class="row">
+        <div class="col-lg-9">
+          {{ page.content }}
+        </div>
+        <div class="col-lg-3">
+          {{ page.sidebar }}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    {# Renderizado de las secciones comerciales personalizadas de la página de inicio #}
+    
+    {# 1. Slider / Banner Principal #}
+    {% if page.slider %}
+      {{ page.slider }}
+    {% endif %}
+
+    {# 2. Servicios Destacados (Cuadros de obra residencial, comercial, industrial) #}
+    {% if page.featured_services %}
+      {{ page.featured_services }}
+    {% endif %}
+
+    {# 3. Sobre Nosotros #}
+    {% if page.about_section %}
+      {{ page.about_section }}
+    {% endif %}
+
+    {# 4. Video / CTA #}
+    {% if page.video_cta %}
+      {{ page.video_cta }}
+    {% endif %}
+
+    {# 5. Cuadrícula de Servicios (Courses/Servicios integrales) #}
+    {% if page.services_grid %}
+      {{ page.services_grid }}
+    {% endif %}
+
+    {# 6. Sección de Pasos y Vanguardia #}
+    {% if page.steps_section %}
+      {{ page.steps_section }}
+    {% endif %}
+
+    {# 7. Metodología de Trabajo #}
+    {% if page.work_methodology %}
+      {{ page.work_methodology }}
+    {% endif %}
+
+    {# 8. Galería de Proyectos #}
+    {% if page.projects_gallery %}
+      {{ page.projects_gallery }}
+    {% endif %}
+
+    {# Contenido por defecto de Drupal por si se navega a otras URLs internas #}
+    {{ page.content }}
+
+    {# 9. Formulario de Contacto #}
+    {% if page.contact_form %}
+      {{ page.contact_form }}
+    {% endif %}
+
+    {# 10. Noticias / Blog #}
+    {% if page.news_blog %}
+      {{ page.news_blog }}
+    {% endif %}
+
+  {% endif %}
+
+</main>
+<!-- main-area-end -->
+
+<!-- footer -->
+<footer class="footer-bg footer-p pt-90" style="background-color: #fe3630; background-image: url({{ base_path ~ directory }}/img/bg/footer-bg.png);">
+  <div class="footer-top pb-70">
+    <div class="container">
+      <div class="row justify-content-between">
+
+        {# Footer - Nosotros #}
+        <div class="col-xl-4 col-lg-4 col-sm-6">
+          {{ page.footer_about }}
+        </div>
+
+        <div class="col-xl-1 col-lg-1 col-sm-6"></div>
+
+        {# Footer - Enlaces Útiles #}
+        <div class="col-xl-2 col-lg-2 col-sm-6">
+          {{ page.footer_links }}
+        </div>
+
+        {# Footer - Servicios #}
+        <div class="col-xl-2 col-lg-2 col-sm-6">
+          {{ page.footer_services }}
+        </div>
+
+        {# Footer - Galería #}
+        <div class="col-xl-3 col-lg-3 col-sm-6">
+          {{ page.footer_gallery }}
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  {# Footer - Copyright y enlaces inferiores #}
+  <div class="copyright-wrap">
+    <div class="container">
+      {{ page.footer_bottom }}
+    </div>
+  </div>
+</footer>
+<!-- footer-end -->
+<style>
+#edit-submit:hover {
+    background-color: #000000 !important;
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (window.location.href.includes('/search/node?keys=')) {
+        const header = document.querySelector('.header-area.header-three');
+        const region_content = document.querySelector('.region-content');
+        const edit_submit = document.querySelector('#edit-submit');
+        if (header) {
+            header.style.backgroundColor = '#000000';
+            region_content.style.padding = '1% 5%';
+            edit_submit.style.backgroundColor = '#fe3630';
+            
+        }
+    }
+});
+</script>

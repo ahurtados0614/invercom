@@ -1,0 +1,724 @@
+{#
+/**
+ * @file
+ * Theme override to display a block.
+ *
+ * Available variables:
+ * - plugin_id: The ID of the block implementation.
+ * - label: The configured label of the block if visible.
+ * - configuration: A list of the block's configuration values.
+ *   - label: The configured label for the block.
+ *   - label_display: The display settings for the label.
+ *   - provider: The module or other provider that provided this block plugin.
+ *   - Block plugin specific settings will also be stored here.
+ * - in_preview: Whether the plugin is being rendered in preview mode.
+ * - content: The content of this block.
+ * - attributes: array of HTML attributes populated by modules, intended to
+ *   be added to the main container tag of this template.
+ *   - id: A valid HTML ID and guaranteed unique.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ *
+ * @see template_preprocess_block()
+ */
+#}
+{%
+  set classes = [
+    'block',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+
+<section class="iv-mission-vision" id="mision-vision">
+  <div class="container">
+
+    <!-- Encabezado -->
+    <div class="iv-mv-heading text-center">
+      <span class="iv-mv-subtitle">
+        <i class="fa-light fa-invercom-windows"></i>
+        Nuestro propósito
+      </span>
+
+      <h2>
+        Construimos el <span>futuro.</span>
+      </h2>
+
+      <p>
+        Trabajamos con visión, compromiso y excelencia
+        para transformar proyectos en realidades.
+      </p>
+    </div>
+
+    <!-- Misión y Visión -->
+    <div class="row g-4 iv-mv-cards">
+
+      <!-- Misión -->
+      <div class="col-lg-6">
+        <article class="iv-mv-card">
+
+          <div class="iv-mv-card-top">
+            <div class="iv-mv-icon">
+              <!-- Icono objetivo -->
+              <svg viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.7"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="12" cy="12" r="1.5"/>
+                <path d="M16.5 7.5 22 2"/>
+                <path d="M17 2h5v5"/>
+              </svg>
+            </div>
+            <span class="iv-mv-number">01</span>
+          </div>
+
+          <span class="iv-mv-label">NUESTRO PROPÓSITO</span>
+
+          <h3>Nuestra <span>Misión.</span></h3>
+
+          <p>
+            Ejecutar obras civiles integrales para los sectores residencial, comercial e industrial, acompañando al cliente en cada fase, desde el diseño hasta la entrega definitiva. Lo hacemos con disciplina técnica, control de calidad riguroso, protocolos de seguridad industrial y cumplimiento estricto de los plazos pactados, para que cada construcción sea sólida, segura y confiable en el tiempo.
+          </p>
+
+          <div class="iv-mv-decoration"></div>
+
+        </article>
+      </div>
+
+      <!-- Visión -->
+      <div class="col-lg-6">
+        <article class="iv-mv-card">
+
+          <div class="iv-mv-card-top">
+            <div class="iv-mv-icon">
+              <!-- Icono visión -->
+              <svg viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.7"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 9V7"/>
+              </svg>
+            </div>
+            <span class="iv-mv-number">02</span>
+          </div>
+
+          <span class="iv-mv-label">HACIA DÓNDE VAMOS</span>
+
+          <h3>Nuestra <span>Visión.</span></h3>
+
+          <p>
+           Ser, hacia 2031, una firma de referencia regional en ingeniería y construcción, distinguida por la solidez de sus obras, la integralidad de sus servicios (infraestructura, estructuras metálicas, prefabricados y maquinaria) y por la confianza de sus clientes, tanto privados como del sector público.
+          </p>
+
+          <div class="iv-mv-decoration"></div>
+
+        </article>
+      </div>
+
+    </div>
+
+    <!-- Frase inferior -->
+    <div class="iv-mv-footer text-center">
+      <span></span>
+      <p>INVERCOM — Construimos confianza, impulsamos proyectos.</p>
+      <span></span>
+    </div>
+
+  </div>
+</section>
+
+<style>
+
+/* ==============================
+   MISIÓN Y VISIÓN - INVERCOM
+================================= */
+
+.iv-mission-vision {
+    position: relative;
+    width: 100%;
+    padding: 90px 0 0px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+/* Encabezado */
+
+.iv-mv-heading {
+    max-width: 750px;
+    margin: 0 auto 55px;
+}
+
+.iv-mv-subtitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff0000;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.iv-mv-symbol {
+    width: 11px;
+    height: 11px;
+    background: #ff0000;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 4px 3px 0 #111;
+}
+
+.iv-mv-heading h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    color: #171c24;
+    margin-bottom: 15px;
+}
+
+.iv-mv-heading h2 span {
+    color: #ff0000;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+.iv-mv-heading p {
+    font-size: 16px;
+    color: #777777;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Tarjetas */
+
+.iv-mv-cards {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.iv-mv-card {
+    position: relative;
+    height: 100%;
+    min-height: 365px;
+    padding: 38px 35px;
+    background: #0b0b0b;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform .35s ease,
+                box-shadow .35s ease,
+                border-color .35s ease;
+    border: 1px solid #191919;
+}
+
+/* Efecto hover */
+
+.iv-mv-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .15);
+    border-color: #ff0000;
+}
+
+/* Parte superior */
+
+.iv-mv-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.iv-mv-icon {
+    width: 65px;
+    height: 65px;
+    border: 1px solid #ff0000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ff0000;
+    transition: all .3s ease;
+}
+
+.iv-mv-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.iv-mv-card:hover .iv-mv-icon {
+    background: #ff0000;
+    color: #ffffff;
+}
+
+.iv-mv-number {
+    font-size: 45px;
+    font-weight: 700;
+    color: #c1bdbd;
+}
+
+/* Textos */
+
+.iv-mv-label {
+    display: block;
+    color: #ff2929;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.iv-mv-card h3 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.iv-mv-card h3 span {
+    color: #ff0000;
+}
+
+.iv-mv-card p {
+    color: #bdbdbd;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+/* Decoración inferior */
+
+.iv-mv-decoration {
+    width: 55px;
+    height: 3px;
+    background: #ff0000;
+    border-radius: 5px;
+    transition: width .35s ease;
+}
+
+.iv-mv-card:hover .iv-mv-decoration {
+    width: 100px;
+}
+
+/* Frase inferior */
+
+.iv-mv-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 50px;
+}
+
+.iv-mv-footer span {
+    width: 45px;
+    height: 2px;
+    background: #ff0000;
+}
+
+.iv-mv-footer p {
+    color: #777777;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Animación de entrada */
+
+.iv-mv-card {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.iv-mv-card.iv-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.iv-mv-card.iv-visible:hover {
+    transform: translateY(-9px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iv-mv-card,
+    .iv-mv-icon,
+    .iv-mv-decoration {
+        transition: none !important;
+    }
+}
+
+/* ==============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 991px) {
+
+    .iv-mission-vision {
+        padding: 70px 0;
+    }
+
+    .iv-mv-heading {
+        margin-bottom: 40px;
+    }
+
+    .iv-mv-card {
+        min-height: 350px;
+        padding: 30px;
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .iv-mission-vision {
+        padding: 55px 15px;
+    }
+
+    .iv-mv-heading h2 {
+        font-size: 32px;
+    }
+
+    .iv-mv-heading p {
+        font-size: 14px;
+    }
+
+    .iv-mv-card {
+        min-height: auto;
+        padding: 27px 24px;
+    }
+
+    .iv-mv-card-top {
+        margin-bottom: 25px;
+    }
+
+    .iv-mv-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .iv-mv-number {
+        font-size: 36px;
+    }
+
+    .iv-mv-card h3 {
+        font-size: 26px;
+    }
+
+    .iv-mv-card p {
+        font-size: 14px;
+    }
+
+    .iv-mv-footer {
+        gap: 10px;
+    }
+
+    .iv-mv-footer span {
+        width: 20px;
+    }
+
+    .iv-mv-footer p {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+<script>
+(function () {
+
+    function initInvercomMissionVision() {
+
+        const cards = document.querySelectorAll(
+            '#mision-vision .iv-mv-card'
+        );
+
+        if (!cards.length) return;
+
+        // Mostrar tarjetas si el navegador no soporta Observer
+        if (!('IntersectionObserver' in window)) {
+            cards.forEach(card => {
+                card.classList.add('iv-visible');
+            });
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries, observerInstance) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add('iv-visible');
+
+                        observerInstance.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+        cards.forEach(card => {
+            observer.observe(card);
+        });
+
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            initInvercomMissionVision
+        );
+    } else {
+        initInvercomMissionVision();
+    }
+
+})();
+</script>
+<style>
+    <style>
+
+/* TARJETAS MISIÓN Y VISIÓN */
+
+.iv-mv-card {
+    position: relative;
+    height: 100%;
+    min-height: 365px;
+    padding: 38px 35px;
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.055);
+    transition: transform .35s ease,
+                box-shadow .35s ease,
+                border-color .35s ease;
+}
+
+/* Hover */
+
+.iv-mv-card:hover {
+    transform: translateY(-7px);
+    border-color: #ff0000;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+}
+
+/* Iconos */
+
+.iv-mv-icon {
+    width: 65px;
+    height: 65px;
+    border: 1px solid #ff0000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ff0000;
+    background: #fff5f5;
+    transition: all .3s ease;
+}
+
+.iv-mv-card:hover .iv-mv-icon {
+    background: #ff0000;
+    color: #ffffff;
+}
+
+/* Numeración */
+
+.iv-mv-number {
+    font-size: 45px;
+    font-weight: 700;
+    color: #c1bdbd;
+}
+
+/* Etiquetas */
+
+.iv-mv-label {
+    display: block;
+    color: #ff0000;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* Títulos */
+
+.iv-mv-card h3 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #171c24;
+    margin-bottom: 20px;
+}
+
+.iv-mv-card h3 span {
+    color: #ff0000;
+}
+
+/* Descripciones */
+
+.iv-mv-card p {
+    color: #777777;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+/* Línea decorativa */
+
+.iv-mv-decoration {
+    width: 55px;
+    height: 3px;
+    background: #ff0000;
+    border-radius: 5px;
+    transition: width .35s ease;
+}
+
+.iv-mv-card:hover .iv-mv-decoration {
+    width: 100px;
+}
+
+/* Animación */
+
+.iv-mv-card {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.iv-mv-card.iv-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.iv-mv-card.iv-visible:hover {
+    transform: translateY(-7px);
+}
+
+
+
+/* TARJETAS MISIÓN Y VISIÓN */
+
+.iv-mv-card {
+    position: relative;
+    height: 100%;
+    min-height: 365px;
+    padding: 38px 35px;
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.055);
+    transition: transform .35s ease,
+                box-shadow .35s ease,
+                border-color .35s ease;
+}
+
+/* Hover */
+
+.iv-mv-card:hover {
+    transform: translateY(-7px);
+    border-color: #ff0000;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+}
+
+/* Iconos */
+
+.iv-mv-icon {
+    width: 65px;
+    height: 65px;
+    border: 1px solid #ff0000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ff0000;
+    background: #fff5f5;
+    transition: all .3s ease;
+}
+
+.iv-mv-card:hover .iv-mv-icon {
+    background: #ff0000;
+    color: #ffffff;
+}
+
+/* Numeración */
+
+.iv-mv-number {
+    font-size: 45px;
+    font-weight: 700;
+    color: #c1bdbd;
+}
+
+/* Etiquetas */
+
+.iv-mv-label {
+    display: block;
+    color: #ff0000;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* Títulos */
+
+.iv-mv-card h3 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #171c24;
+    margin-bottom: 20px;
+}
+
+.iv-mv-card h3 span {
+    color: #ff0000;
+}
+
+/* Descripciones */
+
+.iv-mv-card p {
+    color: #777777;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+/* Línea decorativa */
+
+.iv-mv-decoration {
+    width: 55px;
+    height: 3px;
+    background: #ff0000;
+    border-radius: 5px;
+    transition: width .35s ease;
+}
+
+.iv-mv-card:hover .iv-mv-decoration {
+    width: 100px;
+}
+
+/* Animación */
+
+.iv-mv-card {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.iv-mv-card.iv-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.iv-mv-card.iv-visible:hover {
+    transform: translateY(-7px);
+}
+
+</style>

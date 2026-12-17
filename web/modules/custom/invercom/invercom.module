@@ -1,0 +1,188 @@
+<?php
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Database\Query\AlterableInterface;
+
+/**
+ * @file
+ * Funciones personalizadas para el módulo INVERCOM.
+ */
+
+/**
+ * Implementa hook_form_system_site_information_settings_alter().
+ */
+function invercom_form_system_site_information_settings_alter(&$form, FormStateInterface $form_state) {
+  // Registrar un mensaje para verificar que se ejecuta este hook.
+  /**
+  * \Drupal::logger('invercom')->notice('Alterando el formulario de Site Information.');
+  */
+  // Cargar la configuración personalizada.
+  $config = \Drupal::config('invercom.settings');
+  
+  // Agregar el campo "My Custom Field" dentro del contenedor 'site_information'.
+  
+  $form['site_information']['start_company'] = [
+    '#type' => 'date',
+    '#title' => t('Fecha de Inicio de la Compañia'),
+    '#default_value' => $config->get('start_company'),
+    '#description' => t('Ingrese la fecha en que inició la empresa.'),
+    '#attributes' => [
+      'placeholder' => t('Ej: 01/09/2026'), // Aquí agregas el placeholder
+    ],
+    '#min' => 1900,
+    '#max' => (int) date('Y'),
+  ];
+  
+  $form['site_information']['site_horario'] = [
+    '#type' => 'textfield',
+    '#title' => t('Horario'),
+    '#default_value' => $config->get('site_horario'),
+    '#description' => t('Ingrese el horario de atención. Separar por comas (formato: "lunes"=>"8:00am - 5:00pm", "martes"=>"8:00am - 5:00pm")'),
+    '#attributes' => [
+      'placeholder' => t("Ej: 'lunes'=>'8:00am - 5:00pm', 'martes'=>'8:00am - 5:00pm', 'jueves'=>'8:00am - 5:00pm'"), // Aquí agregas el placeholder
+    ],
+  ];
+  $form['site_information']['site_direcciones'] = [
+    '#type' => 'textfield',
+    '#title' => t('Dirección'),
+    '#default_value' => $config->get('site_direcciones'),
+    '#description' => t('Ingrese las direcciones de las oficinas fisicas de INVERCOM. Separar por comas (formato: "Cartagena"=>"Super centro comercial los ejecutivos", "Cartagena"=>"Centro comercial la castellana")'),
+    '#attributes' => [
+      'placeholder' => t("Ej: 'Cartagena'=>'Super centro comercial los ejecutivos', 'Cartagena'=>'Centro comercial la castellana'"), // Aquí agregas el placeholder
+    ],
+  ];
+  $form['site_information']['site_telefonos'] = [
+    '#type' => 'textfield',
+    '#title' => t('Teléfonos'),
+    '#default_value' => $config->get('site_telefonos'),
+    '#description' => t('Ingrese los números de teléfono de contacto.'),
+    '#attributes' => [
+      'placeholder' => t('Ej: (+57) 300 5096309'), // Aquí agregas el placeholder
+    ],
+  ];
+  
+$form['site_information']['site_facebook'] = [
+    '#type' => 'textfield',
+    '#title' => t('Facebook'),
+    '#default_value' => $config->get('site_facebook'),
+    '#description' => t('Ingrese el enlace al perfil de facebook.'),
+    '#attributes' => [
+      'placeholder' => t('Ej: facebook@gmail.com'), // Aquí agregas el placeholder
+    ],
+  ];
+  $form['site_information']['site_twiter'] = [
+    '#type' => 'textfield',
+    '#title' => t('Twiter'),
+    '#default_value' => $config->get('site_twiter'),
+    '#description' => t('Ingrese el enlace al perfil de twiter.'),
+    '#attributes' => [
+      'placeholder' => t('Ej: twiter@gmail.com'), // Aquí agregas el placeholder
+    ],
+  ];
+  $form['site_information']['site_instagram'] = [
+    '#type' => 'textfield',
+    '#title' => t('Instagram'),
+    '#default_value' => $config->get('site_instagram'),
+    '#description' => t('Ingrese el enlace al perfil de instagram.'),
+    '#attributes' => [
+      'placeholder' => t('Ej: instagram@gmail.com'), // Aquí agregas el placeholder
+    ],
+  ];
+  $form['site_information']['site_youtube'] = [
+    '#type' => 'textfield',
+    '#title' => t('Youtube'),
+    '#default_value' => $config->get('site_youtube'),
+    '#description' => t('Ingrese el enlace al perfil de youtube.'),
+  '#attributes' => [
+      'placeholder' => t('Ej: youtube@gmail.com'), // Aquí agregas el placeholder
+    ],
+  ];
+  $form['site_information']['site_whatsapp'] = [
+    '#type' => 'textfield',
+    '#title' => t('Whatsapp'),
+    '#default_value' => $config->get('site_whatsapp'),
+    '#description' => t('Ingrese el número de contacto de Whatsapp sin espacios y con el indicador de su pais. Por ejemplo: +573005096309'),
+    '#attributes' => [
+      'placeholder' => t('Ej: +573005096309'), // Aquí agregas el placeholder
+    ],
+  ];
+
+  // Agregar el submit callback a nivel global del formulario.
+  $form['#submit'][] = 'invercom_site_information_form_submit';
+}
+
+/**
+ * Callback para guardar los nuevos valores.
+ */
+function invercom_site_information_form_submit($form, FormStateInterface $form_state) {
+  // Cargar la configuración editable.
+  $config = \Drupal::configFactory()->getEditable('invercom.settings');
+
+  // Guardar el valor del campo.
+  $config->set('start_company', $form_state->getValue('start_company'));
+  $config->set('site_horario', $form_state->getValue('site_horario'));
+  $config->set('site_direcciones', $form_state->getValue('site_direcciones'));
+  $config->set('site_telefonos', $form_state->getValue('site_telefonos'));
+  $config->set('site_youtube', $form_state->getValue('site_youtube'));
+  $config->set('site_facebook', $form_state->getValue('site_facebook'));
+  $config->set('site_twiter', $form_state->getValue('site_twiter'));
+  $config->set('site_instagram', $form_state->getValue('site_instagram'));
+  $config->set('site_whatsapp', $form_state->getValue('site_whatsapp'));
+  $config->save();
+  
+}
+
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function invercom_form_search_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+  if (isset($form['help_link'])) {
+    $form['help_link']['#title'] = t('¿Necesitas ayuda para buscar?');
+  }
+}
+
+/**
+ * Metodo que permite acceder desde vistas subtheme.
+ */
+function invercom_preprocess_block(&$variables) {
+
+  $config = \Drupal::config('invercom.settings');
+  $variables['start_company'] = $config->get('start_company') ?? '';
+  $variables['site_horario'] = $config->get('site_horario') ?? '';
+  $variables['site_direcciones'] = $config->get('site_direcciones') ?? '';
+  $variables['site_telefonos'] = $config->get('site_telefonos') ?? '';
+  $variables['site_youtube'] = $config->get('site_youtube') ?? '';
+  $variables['site_facebook'] = $config->get('site_facebook') ?? '';
+  $variables['site_twiter'] = $config->get('site_twiter') ?? '';
+  $variables['site_instagram'] = $config->get('site_instagram') ?? '';
+  $variables['site_whatsapp'] = $config->get('site_whatsapp') ?? '';
+  $variables['site_mail'] = \Drupal::config('system.site')->get('mail') ?? '';
+}
+
+/**
+ * Metodo que permite acceder desde page subtheme.
+ */
+function invercom_preprocess_page(&$variables) {
+
+  $config = \Drupal::config('invercom.settings');
+  $variables['start_company'] = $config->get('start_company') ?? '';
+  $variables['site_horario'] = $config->get('site_horario') ?? '';
+  $variables['site_direcciones'] = $config->get('site_direcciones') ?? '';
+  $variables['site_telefonos'] = $config->get('site_telefonos') ?? '';
+  $variables['site_youtube'] = $config->get('site_youtube') ?? '';
+  $variables['site_facebook'] = $config->get('site_facebook') ?? '';
+  $variables['site_twiter'] = $config->get('site_twiter') ?? '';
+  $variables['site_instagram'] = $config->get('site_instagram') ?? '';
+  $variables['site_whatsapp'] = $config->get('site_whatsapp') ?? '';
+  $variables['site_mail'] = \Drupal::config('system.site')->get('mail') ?? '';
+}
+
+/**
+ * Implements hook_query_TAG_alter().
+ *
+ * Limita la búsqueda a los tipos de contenido "proyectos" y "services".
+ */
+function invercom_query_search_node_search_alter(AlterableInterface $query) {
+  $query->condition('n.type', ['proyectos', 'services'], 'IN');
+}

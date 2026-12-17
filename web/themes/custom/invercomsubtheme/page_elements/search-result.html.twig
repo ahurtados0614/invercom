@@ -1,0 +1,47 @@
+{% set node = result.node %}
+
+{% if node %}
+  {# 1. Obtenemos la imagen según el tipo de contenido (proyectos o services) #}
+  {% set img_uri = '' %}
+  {% if node.hasField('field_imagen_card_principal') and node.field_imagen_card_principal.entity %}
+    {% set img_uri = node.field_imagen_card_principal.entity.uri.value %}
+  {% endif %}
+
+  {# 2. Obtenemos el sumario o usamos el fragmento (snippet) de búsqueda como respaldo #}
+  {% set sumario = '' %}
+  {% if node.hasField('field_sumario') and node.field_sumario.value %}
+    {% set sumario = node.field_sumario.value %}
+  {% elseif snippet %}
+    {% set sumario = snippet %}
+  {% endif %}
+
+  <div class="card mb-3" style="widdth:100%;">
+    <div class="row g-0">
+      
+      {# Columna de la imagen #}
+      <div class="col-sm-5" style="background: #868e96;">
+        {% if img_uri %}
+          <img src="{{ file_url(img_uri) }}" 
+               alt="{{ title|striptags|trim }}" 
+               class="card-img-top h-100 object-fit-cover">
+        {% endif %}
+      </div>
+
+      {# Columna del contenido #}
+      <div class="col-sm-7">
+        <div class="card-body">
+          <h5 class="card-title">
+            <a href="{{ url }}" class="text-decoration-none text-dark">{{ title }}</a>
+          </h5>
+          
+          {% if sumario %}
+            <p class="card-text">{{ sumario|striptags|trim }}</p>
+          {% endif %}
+          
+          <a href="{{ url }}" class="btn ss-btn mr-15">Ver más</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+{% endif %}

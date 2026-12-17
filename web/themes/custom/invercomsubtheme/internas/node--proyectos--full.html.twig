@@ -1,0 +1,279 @@
+{#
+/**
+ * @file
+ * Theme override to display a node.
+ *
+ * Available variables:
+ * - node: The node entity with limited access to object properties and methods.
+ *   Only method names starting with "get", "has", or "is" and a few common
+ *   methods such as "id", "label", and "bundle" are available. For example:
+ *   - node.getCreatedTime() will return the node creation timestamp.
+ *   - node.hasField('field_example') returns TRUE if the node bundle includes
+ *     field_example. (This does not indicate the presence of a value in this
+ *     field.)
+ *   - node.isPublished() will return whether the node is published or not.
+ *   Calling other methods, such as node.delete(), will result in an exception.
+ *   See \Drupal\node\Entity\Node for a full list of public properties and
+ *   methods for the node object.
+ * - label: (optional) The title of the node.
+ * - content: All node items. Use {{ content }} to print them all,
+ *   or print a subset such as {{ content.field_example }}. Use
+ *   {{ content|without('field_example') }} to temporarily suppress the printing
+ *   of a given child element.
+ * - author_picture: The node author user entity, rendered using the "compact"
+ *   view mode.
+ * - metadata: Metadata for this node.
+ * - date: (optional) Themed creation date field.
+ * - author_name: (optional) Themed author name field.
+ * - url: Direct URL of the current node.
+ * - display_submitted: Whether submission information should be displayed.
+ * - attributes: HTML attributes for the containing element.
+ *   The attributes.class element may contain one or more of the following
+ *   classes:
+ *   - node: The current template type (also known as a "theming hook").
+ *   - node--type-[type]: The current node type. For example, if the node is an
+ *     "Article" it would result in "node--type-article". Note that the machine
+ *     name will often be in a short form of the human readable label.
+ *   - node--view-mode-[view_mode]: The View Mode of the node; for example, a
+ *     teaser would result in: "node--view-mode-teaser", and
+ *     full: "node--view-mode-full".
+ *   The following are controlled through the node publishing options.
+ *   - node--promoted: Appears on nodes promoted to the front page.
+ *   - node--sticky: Appears on nodes ordered above other non-sticky nodes in
+ *     teaser listings.
+ *   - node--unpublished: Appears on unpublished nodes visible only to site
+ *     admins.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - content_attributes: Same as attributes, except applied to the main
+ *   content tag that appears in the template.
+ * - author_attributes: Same as attributes, except applied to the author of
+ *   the node tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ * - view_mode: View mode; for example, "teaser" or "full".
+ * - teaser: Flag for the teaser state. Will be true if view_mode is 'teaser'.
+ * - page: Flag for the full page state. Will be true if view_mode is 'full'.
+ *
+ * @see template_preprocess_node()
+ *
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'node--type-' ~ node.bundle|clean_class,
+    node.isPromoted() ? 'node--promoted',
+    node.isSticky() ? 'node--sticky',
+    not node.isPublished() ? 'node--unpublished',
+    view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+  ]
+%}
+{{ attach_library('bootstrap5/node') }}
+ <!-- service-details-area -->
+        <div class="about-area5 about-p p-relative">
+            <div class="container pb-90">
+                <div class="row">
+
+                    <!-- #right side -->
+                    <div class="col-sm-12 col-md-12 col-lg-4 order-2 order-lg-1">
+                        <aside class="sidebar services-sidebar">
+
+                            <!-- Category Widget -->
+                            <div class="sidebar-widget categories">
+                                <div class="widget-content">
+                                    <h2 class="widget-title">Últimos proyectos</h2>
+                                    <!-- Services Category -->
+                                    </ul>
+                                </div>
+                                    <ul class="services-categories" id="project_list">
+                            </div>
+                        </aside>
+                    </div>
+                    <!-- #right side end -->
+
+
+                    <div class="col-lg-8 col-md-12 col-sm-12 order-1 order-lg-2">
+                        <div class="service-detail">
+
+
+                            <div class="content-box">
+
+                                <h2 id="custom_title_page">{{label}}</h2>
+                                
+                                <!--carousel-->
+                               {# 1. Preparamos el arreglo con todas las imágenes #}
+                                {% set slides = [] %}
+
+                                {# Imagen principal usando {{ label }} en el alt #}
+                                {% if node.field_imagen_card_principal.entity %}
+                                {% set slides = slides|merge([{
+                                    'uri': node.field_imagen_card_principal.entity.uri.value,
+                                    'alt': label|render|striptags|trim
+                                }]) %}
+                                {% endif %}
+
+                                {# Imágenes dinámicas de la galería (si no tienen alt, usa el título del nodo como respaldo) #}
+                                {% if node.field_galeria is not empty %}
+                                {% for item in node.field_galeria %}
+                                    {% if item.entity %}
+                                    {% set slides = slides|merge([{
+                                        'uri': item.entity.uri.value,
+                                        'alt': item.alt ?: label|render|striptags|trim
+                                    }]) %}
+                                    {% endif %}
+                                {% endfor %}
+                                {% endif %}
+
+                                {# 2. Renderizamos el carrusel #}
+                                {% if slides is not empty %}
+                                <div id="demo" class="carousel slide" data-bs-ride="carousel">
+
+                                    <!-- Indicators/dots 100% dinámicos según el total de imágenes -->
+                                    {% if slides|length > 1 %}
+                                    <div class="carousel-indicators">
+                                        {% for slide in slides %}
+                                        <button type="button" 
+                                                data-bs-target="#demo" 
+                                                data-bs-slide-to="{{ loop.index0 }}" 
+                                                class="{{ loop.first ? 'active' : '' }}" 
+                                                aria-current="{{ loop.first ? 'true' : 'false' }}" 
+                                                aria-label="Slide {{ loop.index }}">
+                                        </button>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+
+                                    <!-- Diapositivas con proporción forzada 716x403 -->
+                                    <div class="carousel-inner">
+                                    {% for slide in slides %}
+                                        <div class="carousel-item {{ loop.first ? 'active' : '' }}">
+                                        <div class="ratio" style="--bs-aspect-ratio: 56.28%;">
+                                            <img src="{{ file_url(slide.uri) }}" 
+                                                alt="{{ slide.alt }}" 
+                                                class="d-block w-100 h-100 object-fit-cover">
+                                        </div>
+                                        </div>
+                                    {% endfor %}
+                                    </div>
+
+                                    <!-- Controles izquierda/derecha -->
+                                    {% if slides|length > 1 %}
+                                    <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Anterior</span>
+                                    </button>
+                                    <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Siguiente</span>
+                                    </button>
+                                    {% endif %}
+
+                                </div>
+                                <br>
+                                {% endif %}
+                                <!--end carousel-->
+                                Tipo de Obra:<br>
+                                {% if node.field_tipo_de_obra is not empty %}
+                                <div class="tagcloud">
+                                    {% for item in node.field_tipo_de_obra %}
+                                    {% if item.entity %}
+                                        {% set term_name = item.entity.label %}
+                                        {% set term_id = item.entity.id %}
+                                        {% set term_url = path('entity.taxonomy_term.canonical', {'taxonomy_term': term_id}) %}
+
+                                        <a href="{{ term_url }}" 
+                                        class="tag-cloud-link tag-link-{{ term_id }} tag-link-position-{{ loop.index }}" 
+                                        style="font-size: 8pt;" 
+                                        aria-label="{{ term_name }}">
+                                        {{ term_name }}
+                                        </a>
+                                    {% endif %}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+{{ content.field_contenido.0 }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        <!-- service-details-area-end -->
+
+        <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const customTitle = document.getElementById('custom_title_page');
+
+    if (!customTitle) return;
+
+    const title = "Detalles del proyecto";
+
+      const element = document.getElementById("title_active");
+
+      if (element) {
+        element.innerHTML = document.getElementById("custom_title_page").innerText;
+      }
+      document.getElementById("main_title_active").innerHTML = title;
+    
+  });
+  
+</script>
+
+<script>
+
+
+// Carga los items del listado de proyectos.
+function itemListServices() {
+
+    const url = '/api/list-proyectos';
+    const proyectList = document.getElementById('project_list');
+
+    if (!proyectList) return;
+
+    fetch(url)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Error HTTP: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+
+            const currentPath = window.location.pathname.replace(/\/+$/, '');
+
+            const items = data.map(element => {
+
+                const template = document.createElement('template');
+                template.innerHTML = element.item.trim();
+
+                const li = template.content.querySelector('li');
+                const link = li?.querySelector('a');
+
+                if (li && link) {
+
+                    const linkPath = new URL(link.getAttribute('href'), window.location.origin)
+                        .pathname.replace(/\/+$/, '');
+
+                    if (linkPath === currentPath) {
+                        li.classList.add('active');
+                        link.setAttribute('aria-current', 'page');
+                    }
+                }
+
+                return template.innerHTML;
+            }).join('');
+
+            proyectList.innerHTML = items;
+
+        })
+        .catch(error => {
+            console.error('Error cargando los servicios:', error);
+        });
+}
+
+itemListServices();
+</script>

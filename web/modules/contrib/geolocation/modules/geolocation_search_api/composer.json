@@ -1,0 +1,13 @@
+{
+    "name": "drupal/geolocation_search_api",
+    "type": "drupal-module",
+    "description": "Use Search API Location fields in geolocation map views style.",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "drupal/search_api": "^1.23"
+    },
+    "suggest": {
+        "drupal/search_api_solr": "^4.3 || ^4.4 to run Search API queries against Apache Solr.",
+        "drupal/elasticsearch_connector": "^8.0 || ^9.0 to run Search API queries against Elasticsearch."
+    }
+}

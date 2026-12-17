@@ -1,0 +1,347 @@
+{#
+/**
+- @file
+- Theme override to display a block.
+ */
+#}
+{% set classes = [
+  'block',
+  'block-' ~ configuration.provider|clean_class,
+  'block-' ~ plugin_id|clean_class,
+] %}
+
+<!-- Latest Projects-->
+<section class="section section-sm section-fluid bg-default text-center">
+  <div class="container-fluid isotope-wrap">
+    {% if label %}
+     <div class="row text-center"><div class="col-12"><div class="section-title center-align mb-50 wow fadeInDown animated" style="animation-name: fadeInDown; visibility: visible;" data-animation="fadeInDown" data-delay=".4s"><h2>Últimos <span>Proyectos</span>.</h2></div></div></div>
+    {% endif %}
+    <p class="quote-jean wow fadeInRight es" data-wow-delay=".1s">Construimos soluciones que impulsan el desarrollo. Explore nuestras más recientes obras civiles y proyectos ejecutados con maquinaria amarilla de última generación, donde el cumplimiento estricto de cronogramas y la excelencia operativa garantizan el éxito de cada cliente.</p>
+    
+    <!---desktop-->
+    <ul class="filter-desktop isotope-filters-list" id="isotope-3"></ul>
+    
+    <!---movil-->
+    <div class="slider-btn mt-20 d-md-none filter-movil-wrapper">
+      <button class="btn ss-btn mr-15" type="button" id="mobile-filter-toggle">
+        Filtrar Proyectos <i class="fa-solid fa-arrow-right-long"></i>
+      </button>
+    </div>
+      
+    <nav id="filter-option" class="mi-mean-nav d-md-none" style="display: none;">
+      <ul id="itemss-filter" class="filter-mobile-list">
+        <!-- Los elementos de filtro dinámicos se insertan aquí -->
+      </ul>
+    </nav>
+
+    <div class="gallery-wrap">
+      <div id="gallery"></div>
+    </div>
+  </div>
+  <div class="row">
+                  <div class="col-12" style="text-align: center;">
+                        <div class="slider-btn mt-20">
+                          <a href="/proyectos" class="btn ss-btn smoth-scroll">Conóce Todos Nuestros Proyectos <i class="fa-solid fa-arrow-right-long"></i></a>
+                        </div>
+                  </div>
+                </div>
+</section>
+
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.0/jquery.min.js'></script>
+<script src="https://cdn.jsdelivr.net/npm/mixitup@3/dist/mixitup.min.js"></script>
+
+<script>
+const limpiarClase = (texto) => {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, '')
+};
+
+function listar_gallery() {
+  let url2 = "/project-gallery";
+  let galleryHTML = "";
+  let filtrosDesktop = `<li><a class="filter" data-filter="all">TODOS</a></li>`;
+  let filtrosMovil = `<li><a class="filter" data-filter="all">TODOS</a></li>`;
+  let categorias = [];
+
+  fetch(url2)
+    .then(res => res.json())
+    .then(data => {
+      data.forEach((element) => {
+        let categoriasArray = element.category.split('.');
+        let clases = categoriasArray.map(cat => limpiarClase(cat)).join(' ');
+
+        /* GALERÍA */
+        galleryHTML += `
+          <div class="gallery-item mix ${clases}">
+            <a href="${element.link}">
+            <div class="inside">
+              <div class="details">
+                <div class="text">
+                  <h2>${element.title}</h2>
+                  <p>${categoriasArray.join(' | ')}</p>
+                </div>
+              </div>
+              <div class="overlay"></div>
+              <img src="${element.image}" alt="${element.title}">
+            </div>
+            </a>
+          </div>
+        `;
+
+        /* FILTROS */
+        categoriasArray.forEach(cat => {
+          let catClean = limpiarClase(cat);
+          if (!categorias.includes(catClean) && catClean !== 'all') {
+            categorias.push(catClean);
+            filtrosDesktop += `<li><a class="filter" data-filter=".${catClean}">${cat}</a></li>`;
+            filtrosMovil += `<li><a class="filter" data-filter=".${catClean}">${cat}</a></li>`;
+          }
+        });
+      });
+
+      document.getElementById("gallery").innerHTML = galleryHTML;
+      document.getElementById("isotope-3").innerHTML = filtrosDesktop;
+      
+      const $mobileNav = $('#filter-option');
+      const $mobileNavList = $('#itemss-filter');
+
+      if ($mobileNavList.length) {
+        $mobileNavList.html(filtrosMovil);
+        
+        /* 🔹 Animación suave al abrir / cerrar */
+        $('#mobile-filter-toggle').off('click').on('click', function(e) {
+          e.preventDefault();
+          $mobileNav.stop(true, true).slideToggle(300); // 300ms de transición fluida
+        });
+
+        /* 🔹 Animación suave al seleccionar un filtro */
+        $mobileNavList.find('a.filter').off('click').on('click', function() {
+          $mobileNav.stop(true, true).slideUp(250);
+        });
+      }
+
+      /* CONFIGURACIÓN DE MIXITUP */
+      mixitup('#gallery', {
+        selectors: {
+          target: '.mix',
+          control: '[data-filter]'
+        },
+        animation: {
+          enable: true,
+          effects: 'fade',
+          duration: 350,
+          animateResizeTargets: false
+        },
+        load: {
+          filter: 'all'
+        }
+      });
+    })
+    .catch(err => console.error(err));
+}
+
+document.addEventListener("DOMContentLoaded", listar_gallery);
+</script>
+
+<style>
+a.filter {
+    text-transform: uppercase;
+}
+
+/* ===== OCULTAR FILTRO DE ESCRITORIO EN MÓVILES ===== */
+@media (max-width: 991px) {
+  .filter-desktop {
+    display: none !important;
+  }
+}
+/* ===== ESTILOS DEL MENÚ MÓVIL ===== */
+.filter-movil-wrapper {
+  margin-bottom: 15px;
+}
+
+.mi-mean-nav {
+  background: #ffffff;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  margin-top: 10px;
+  margin-bottom: 20px;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden; /* Evita saltos visuales durante la animación */
+}
+
+.filter-mobile-list {
+  list-style: none;
+  padding: 15px !important;
+  margin: 0;
+  text-align: center;
+}
+
+.filter-mobile-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-mobile-list li:last-child {
+  border-bottom: none;
+}
+
+.filter-mobile-list a.filter {
+  color: #666 !important;
+  font-weight: 500;
+  text-transform: uppercase;
+  display: block;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a.filter.mixitup-control-active {
+  color: #fe3630 !important;
+}
+
+a.filter {
+  cursor: pointer;
+}
+
+/* ===== GALERÍA ===== */
+.gallery-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+#gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.gallery-item {
+  width: 327px !important;
+  height: 327px !important;
+  padding: 10px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.inside {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.inside img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.details,
+.overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.overlay {
+  background: #fe3630;
+  z-index: 1;
+  transition: all 0.4s ease-in-out;
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: all 0.3s ease-in-out;
+}
+
+.details h2 {
+  color: #fff;
+  font-size: 1.5em;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  text-transform: uppercase !important;
+}
+
+.details p {
+  color: #fff;
+  font-size: 1em;
+  text-align: center;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.gallery-item:hover .details,
+.gallery-item:hover .overlay {
+  opacity: 1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 540px) {
+  .gallery-item {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .filter-movil-wrapper,
+  .mi-mean-nav {
+    display: none !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .isotope-filters-list {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    margin-left: -21px !important;
+    margin-right: -21px !important;
+    margin-bottom: -5px !important;
+  }
+  .isotope-filters-list > * {
+    margin-bottom: 5px !important;
+  }
+  .isotope-filters-list > li {
+    position: relative !important;
+    padding: 0 24px !important;
+  }
+  .isotope-filters-list > li + li::before {
+    position: absolute !important;
+    content: '' !important;
+    top: 0 !important;
+    left: -2px !important;
+    height: 15px !important;
+    width: 1px !important;
+    background: #d7d7d7 !important;
+  }
+  .isotope-filters-list a {
+    display: inline !important;
+    padding: 0 !important;
+  }
+  .isotope-filters-list a:hover,
+  .isotope-filters-list a.active {
+    color: #fe3630 !important;
+  }
+}
+
+.quote-jean {
+  position: relative !important;
+  max-width: 800px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-top: 10px !important;    
+}
+</style>

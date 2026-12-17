@@ -1,0 +1,10 @@
+bano
+citycode
+d'adresse
+geocodejson
+housenumber
+nationale
+nominatim
+ouverte
+geolocate
+geolocated

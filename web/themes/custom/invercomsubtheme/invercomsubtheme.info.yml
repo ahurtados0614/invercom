@@ -1,0 +1,48 @@
+name: 'INVERCOM'
+type: theme
+description: 'INVERCOM subtema basado en el tema Bootstrap 5.'
+core_version_requirement: '^10.1 || ^11.0'
+'base theme': bootstrap5
+libraries:
+  - invercomsubtheme/global-styling
+ckeditor_stylesheets:
+  - css/style.css
+ckeditor5-stylesheets:
+  - css/ck5style.css
+regions:
+  # Regiones por defecto de Drupal (Obligatorias / Recomendadas)
+  header: 'Header'
+  site_branding: 'Site branding'
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu'
+  help: 'Help'
+  breadcrumb: 'Breadcrumb'
+  highlighted: 'Highlighted'
+  content: 'Content'
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'
+  
+  # Regiones adaptadas al maquetado de INVERCOM
+  top_bar: 'Top Bar (Redes y Contacto)'
+  custom_title: 'Sección personalizada para los títulos de las páginas'
+  slider: 'Slider / Banner Principal'
+  featured_services: 'Servicios Destacados'
+  about_section: 'Sección Nosotros'
+  video_cta: 'Video / Llamado a la Acción (CTA)'
+  services_grid: 'Cuadrícula de Servicios'
+  steps_section: 'Sección de Pasos y Vanguardia'
+  work_methodology: 'Metodología de Trabajo'
+  projects_gallery: 'Galería de Proyectos'
+  contact_form: 'Formulario de Contacto'
+  news_blog: 'Noticias / Blog'
+  
+  # Sidebar y Footer
+  sidebar: 'Sidebar'
+  footer_about: 'Footer - Nosotros'
+  footer_links: 'Footer - Enlaces Útiles'
+  footer_services: 'Footer - Servicios'
+  footer_gallery: 'Footer - Galería'
+  footer_bottom: 'Footer - Copyright'
+libraries-override:
+  bootstrap5/global-styling: false
+  bootstrap5/ckeditor5-stylesheets: false

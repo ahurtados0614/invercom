@@ -1,0 +1,115 @@
+geolocation.map_feature_settings.leaflet.control:
+  type: geolocation.map_feature_settings
+  label: 'Control Element'
+  mapping:
+    settings:
+      type: mapping
+      label: 'Settings'
+      mapping:
+        position:
+          type: string
+          label: 'Position'
+
+plugin.plugin_configuration.geolocation.map_feature.leaflet_control_zoom:
+  type: geolocation.map_feature_settings.leaflet.control
+  label: 'Control Zoom'
+
+plugin.plugin_configuration.geolocation.map_feature.leaflet_control_fullscreen:
+  type: geolocation.map_feature_settings.leaflet.control
+  label: 'Control Fullscreen'
+
+plugin.plugin_configuration.geolocation.map_feature.leaflet_control_attribution:
+  type: geolocation.map_feature_settings.leaflet.control
+  label: 'Control Attribution'
+  mapping:
+    settings:
+      type: mapping
+      label: 'Settings'
+      mapping:
+        prefix:
+          type: string
+          label: 'Prefix'
+
+plugin.plugin_configuration.geolocation.map_feature.leaflet_control_scale:
+  type: geolocation.map_feature_settings.leaflet.control
+  label: 'Control Scale'
+  mapping:
+    settings:
+      type: mapping
+      label: 'Settings'
+      mapping:
+        metric:
+          type: boolean
+          label: 'Metric'
+        imperial:
+          type: boolean
+          label: 'Imperial'
+
+plugin.plugin_configuration.geolocation.map_feature.leaflet_max_bounds:
+  type: geolocation.map_feature_settings
+  label: 'Max Bounds'
+  mapping:
+    settings:
+      type: mapping
+      label: 'Settings'
+      mapping:
+        north:
+          type: float
+          label: 'North'
+        south:
+          type: float
+          label: 'South'
+        east:
+          type: float
+          label: 'East'
+        west:
+          type: float
+          label: 'West'
+
+plugin.plugin_configuration.geolocation.map_feature.leaflet_wms:
+  type: geolocation.map_feature_settings
+  label: 'Leaflet WMS'
+  mapping:
+    settings:
+      type: mapping
+      label: 'Settings'
+      mapping:
+        url:
+          type: string
+          label: 'Url'
+        version:
+          type: string
+          label: 'Version'
+        layers:
+          type: string
+          label: 'Layers'
+        styles:
+          type: string
+          label: 'Styles'
+        srs:
+          type: string
+          label: 'SRS'
+        format:
+          type: string
+          label: 'Format'
+        transparent:
+          type: boolean
+          label: 'Transparent'
+        identify:
+          type: boolean
+          label: 'Identify'
+
+plugin.plugin_configuration.geolocation.map_feature.leaflet_rotate:
+  type: geolocation.map_feature_settings
+  label: 'Leaflet Rotate'
+  mapping:
+    settings:
+      type: mapping
+      label: 'Rotation Settings'
+      mapping:
+        display_control:
+          type: boolean
+          label: 'Display Rotation Control'
+        bearing:
+          type: float
+          label: 'Bearing'

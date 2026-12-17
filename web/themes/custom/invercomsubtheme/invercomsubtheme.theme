@@ -1,0 +1,38 @@
+<?php
+/**
+ * Implements hook_preprocess_page().
+ */
+function invercomsubtheme_preprocess_page(array &$variables) {
+  $menu_tree = \Drupal::menuTree();
+
+  // Obtener parámetros del menú principal.
+  $parameters = $menu_tree->getCurrentRouteMenuTreeParameters('main');
+
+  // Cargar el árbol del menú.
+  $tree = $menu_tree->load('main', $parameters);
+
+  // Aplicar controles de acceso y orden.
+  $manipulators = [
+    ['callable' => 'menu.default_tree_manipulators:checkAccess'],
+    ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
+  ];
+
+  $tree = $menu_tree->transform($tree, $manipulators);
+
+  // Preparar únicamente los enlaces principales.
+  $variables['offcanvas_menu'] = [];
+
+  foreach ($tree as $element) {
+    if (!$element->access) {
+      continue;
+    }
+
+    $link = $element->link;
+
+    $variables['offcanvas_menu'][] = [
+      'title' => $link->getTitle(),
+      'url' => $link->getUrlObject()->toString(),
+      'in_active_trail' => $element->inActiveTrail,
+    ];
+  }
+}

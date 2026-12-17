@@ -1,0 +1,100 @@
+{#
+/**
+ * @file
+ * Theme override to display a block.
+ *
+ * Available variables:
+ * - plugin_id: The ID of the block implementation.
+ * - label: The configured label of the block if visible.
+ * - configuration: A list of the block's configuration values.
+ *   - label: The configured label for the block.
+ *   - label_display: The display settings for the label.
+ *   - provider: The module or other provider that provided this block plugin.
+ *   - Block plugin specific settings will also be stored here.
+ * - in_preview: Whether the plugin is being rendered in preview mode.
+ * - content: The content of this block.
+ * - attributes: array of HTML attributes populated by modules, intended to
+ *   be added to the main container tag of this template.
+ *   - id: A valid HTML ID and guaranteed unique.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ *
+ * @see template_preprocess_block()
+ */
+#}
+{%
+  set classes = [
+    '',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2 id="custom_title_page" style="display:none;">{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const customTitle = document.getElementById('custom_title_page');
+
+    if (!customTitle) return;
+
+    const title = customTitle.innerHTML;
+
+    ['title_active', 'main_title_active'].forEach(id => {
+      const element = document.getElementById(id);
+
+      if (element) {
+        element.innerHTML = title;
+      }
+    });
+  });
+</script>
+<style>
+/* Limita el título a máximo 2 líneas */
+#block-invercomsubtheme-views-block-page-proyectos-block-3 .services-content-05 h4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Limita la descripción a máximo 3 líneas */
+#block-invercomsubtheme-views-block-page-proyectos-block-3 .services-content-05 p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+/* 1. Asegura que cada columna sea un contenedor flex */
+#block-invercomsubtheme-views-block-page-proyectos-block-3 .row > [class*="col-"] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. Estira la tarjeta completa al 100% de la altura de la columna */
+#block-invercomsubtheme-views-block-page-proyectos-block-3 .services-box-05 {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* 3. Hace que el bloque de texto ocupe todo el espacio sobrante hacia abajo */
+#block-invercomsubtheme-views-block-page-proyectos-block-3 .services-content-05 {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+</style>

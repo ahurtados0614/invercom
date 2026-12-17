@@ -1,0 +1,46 @@
+global-styling:
+  version: 1.x
+  css:
+    theme:
+      https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css: { type: external, minified: true }
+      customfiles/css/bootstrap.min.css: {}
+      customfiles/css/animate.min.css: {}
+      customfiles/css/magnific-popup.css: {}
+      customfiles/css/dripicons.css: {}
+      customfiles/css/slick.css: {}
+      customfiles/css/meanmenu.css: {}
+      customfiles/css/default.css: {}
+      customfiles/css/style.css: {}
+      customfiles/css/responsive.css: {}
+      customfiles/css/custom.css: {}
+  
+  js:
+    customfiles/js/vendor/jquery-3.6.4.min.js: {}
+    customfiles/js/vendor/invercom-jquery-init.js: {}
+    customfiles/js/vendor/modernizr-3.5.0.min.js: {}
+    customfiles/js/popper.min.js: {}
+    customfiles/js/bootstrap.min.js: {}
+    customfiles/js/slick.min.js: {}
+    #customfiles/js/ajax-form.js: {}
+    customfiles/js/paroller.js: {}
+    customfiles/js/wow.min.js: {}
+    customfiles/js/js_isotope.pkgd.min.js: {}
+    customfiles/js/imagesloaded.min.js: {}
+    customfiles/js/parallax.min.js: {}
+    customfiles/js/jquery.waypoints.min.js: {}
+    customfiles/js/jquery.counterup.min.js: {}
+    customfiles/js/jquery.scrollUp.min.js: {}
+    customfiles/js/jquery.meanmenu.min.js: {}
+    customfiles/js/parallax-scroll.js: {}
+    customfiles/js/jquery.magnific-popup.min.js: {}
+    customfiles/js/element-in-view.js: {}
+    customfiles/js/main.js: {}
+    customfiles/js/custom_invercom.js: {}
+    customfiles/js/slider-clientes.js: {}
+    # Restaurar jQuery de Drupal al finalizar.
+    customfiles/js/vendor/invercom-jquery-restore.js: {}
+
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/once

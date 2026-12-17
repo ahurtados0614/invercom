@@ -1,0 +1,184 @@
+{#
+/**
+ * @file
+ * Theme override to display a block.
+ *
+ * Available variables:
+ * - plugin_id: The ID of the block implementation.
+ * - label: The configured label of the block if visible.
+ * - configuration: A list of the block's configuration values.
+ *   - label: The configured label for the block.
+ *   - label_display: The display settings for the label.
+ *   - provider: The module or other provider that provided this block plugin.
+ *   - Block plugin specific settings will also be stored here.
+ * - in_preview: Whether the plugin is being rendered in preview mode.
+ * - content: The content of this block.
+ * - attributes: array of HTML attributes populated by modules, intended to
+ *   be added to the main container tag of this template.
+ *   - id: A valid HTML ID and guaranteed unique.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ *
+ * @see template_preprocess_block()
+ */
+#}
+{%
+  set classes = [
+    'block',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2 id="custom_title_page" style="display:none;">{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {% block content %}
+    <!-- about-area -->
+<section class="about-area about-p pb-120 p-relative fix">
+	<div class="animations-02"><img data-entity-uuid="eae46ac5-5f5d-488b-ae2a-af4d87e43b2e" data-entity-type="file" src="/sites/default/files/inline-images/an-img-02_0.png" alt="contact-bg-an-01"></div>
+	<div class="container">
+		<div class="row justify-content-center align-items-center">
+			<div class="col-lg-6 col-md-12 col-sm-12">
+				<div class="s-about-img p-relative  wow fadeInLeft animated" data-animation="fadeInLeft" data-delay=".4s">
+					<img data-entity-uuid="cb48d019-b194-4119-8934-6dd25f4a85a2" data-entity-type="file" src="/sites/default/files/inline-images/about_img_02.png" alt="img" style="max-width: 100%;">
+					{% if start_company %}
+					<div class="about-text second-about">
+						<span id="tiempo-experiencia" data-fecha-inicio="{{ start_company }}">0 <sub>+</sub></span>
+						<p id="texto-experiencia">Años de Experiencia</p>
+					</div>
+					{% endif %}
+				</div>
+			</div>
+
+			<div class="col-lg-6 col-md-12 col-sm-12">
+				<div class="about-content s-about-content pl-15 wow fadeInRight  animated" data-animation="fadeInRight"
+					data-delay=".4s">
+					<div class="about-title second-title pb-25">
+						<h5><i class="fa-light fa-invercom-windows"></i> Sobre INVERCOM</h5>
+						<h3>INVERCOM (Inversiones Comerciales).</h3>
+					</div>
+					<p class="txt-clr">Es una firma dedicada a la ejecución de obras civiles, presente en cada
+						fase del proyecto. Desde el diseño inicial hasta la entrega definitiva.</p>
+					<p>Trabajamos con disciplina técnica, cumplimiento estricto de cronogramas y un control de
+						calidad exigente, de modo que cada construcción se traduzca en una obra sólida y
+						confiable en el tiempo</p>
+					<div class="about-content2">
+						<div class="row">
+							<div class="col-md-12">
+								<ul class="green2">
+									<li>
+										<div class="abcontent">
+											<div class="ano"><span><i class="fa-solid fa-earth-americas"></i></span>
+											</div>
+											<div class="text">
+												<h3>Medio ambiente</h3>
+												<p>si INVERCOM promueve el uso responsable de recursos naturales
+													y la adecuada gestión de residuos para prevenir impactos
+													ambientales.</p>
+											</div>
+										</div>
+									</li>
+									<li>
+										<div class="abcontent">
+											<div class="ano"><span><i class="fa-solid fa-trophy"></i></span>
+											</div>
+											<div class="text">
+												<h3>Ingenieros certificados</h3>
+												<p>si INVERCOM cuenta con profesionales calificados para
+													garantizar calidad, seguridad y cumplimiento en sus
+													proyectos.</p>
+											</div>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<div class="slider-btn mt-20">
+						<a href="/nosotros" class="btn ss-btn smoth-scroll">Leer Más <i
+								class="fa-solid fa-arrow-right-long"></i></a>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+<!-- about-area-end -->
+  {% endblock %}
+</div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+    // 1. Obtener la fecha del atributo de Twig (Ej: "2026-09-30")
+    const fechaString = document.getElementById('tiempo-experiencia').getAttribute('data-fecha-inicio');
+    
+    if (!fechaString) return;
+
+    // Crear el objeto Date directamente (reemplazamos guiones por diagonales 
+    // para evitar problemas de zona horaria/GMT en algunos navegadores)
+    const fechaInicio = new Date(fechaString.replace(/-/g, '/'));
+    const fechaActual = new Date();
+
+    // Validar que sea una fecha válida
+    if (isNaN(fechaInicio.getTime())) return;
+
+    // 2. Calcular la diferencia exacta
+    let anos = fechaActual.getFullYear() - fechaInicio.getFullYear();
+    let meses = fechaActual.getMonth() - fechaInicio.getMonth();
+    let dias = fechaActual.getDate() - fechaInicio.getDate();
+
+    // Ajustar si el mes o día actual es menor al de inicio
+    if (dias < 0) {
+      meses--;
+      const mesAnterior = new Date(fechaActual.getFullYear(), fechaActual.getMonth(), 0).getDate();
+      dias += mesAnterior;
+    }
+    if (meses < 0) {
+      anos--;
+      meses += 12;
+    }
+
+    // 3. Mostrar el resultado dinámico
+    const spanNumero = document.getElementById('tiempo-experiencia');
+    const pTexto = document.getElementById('texto-experiencia');
+
+    if (anos >= 1) {
+      spanNumero.innerHTML = `${anos} <sub>+</sub>`;
+      pTexto.innerHTML = `Año${anos > 1 ? 's' : ''} de Experiencia`;
+    } else if (meses >= 1) {
+      spanNumero.innerHTML = `${meses} <sub>+</sub>`;
+      pTexto.innerHTML = `Mes${meses > 1 ? 'es' : ''} de Experiencia`;
+    } else {
+      // Evita mostrar valores negativos si la fecha es muy reciente hoy
+      const diasMostrar = dias < 0 ? 0 : dias;
+      spanNumero.innerHTML = `${diasMostrar} <sub>+</sub>`;
+      pTexto.innerHTML = `Día${diasMostrar !== 1 ? 's' : ''} de Experiencia`;
+    }
+});
+
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const customTitle = document.getElementById('custom_title_page');
+
+    if (!customTitle) return;
+
+    const title = customTitle.innerHTML;
+
+    ['title_active', 'main_title_active'].forEach(id => {
+      const element = document.getElementById(id);
+
+      if (element) {
+        element.innerHTML = title;
+      }
+    });
+  });
+</script>

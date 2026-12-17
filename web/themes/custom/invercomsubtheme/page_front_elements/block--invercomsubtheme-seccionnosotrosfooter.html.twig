@@ -1,0 +1,108 @@
+{#
+/**
+ * @file
+ * Theme override to display a block.
+ *
+ * Available variables:
+ * - plugin_id: The ID of the block implementation.
+ * - label: The configured label of the block if visible.
+ * - configuration: A list of the block's configuration values.
+ *   - label: The configured label for the block.
+ *   - label_display: The display settings for the label.
+ *   - provider: The module or other provider that provided this block plugin.
+ *   - Block plugin specific settings will also be stored here.
+ * - in_preview: Whether the plugin is being rendered in preview mode.
+ * - content: The content of this block.
+ * - attributes: array of HTML attributes populated by modules, intended to
+ *   be added to the main container tag of this template.
+ *   - id: A valid HTML ID and guaranteed unique.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ *
+ * @see template_preprocess_block()
+ */
+#}
+{%
+  set classes = [
+    'block',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  
+  {{ title_suffix }}
+  {% block content %}
+    <div class="footer-widget mb-30">
+                            <div class="f-widget-title">
+                                {% if label %}
+                                    <h2{{ title_attributes }}>{{ label }}</h2>
+                                {% endif %}
+                            </div>
+                            <div class="footer-link">
+                                <p>En INVERCOM transformamos cada proyecto en una realidad sólida y confiable. Desarrollamos obras civiles integrales desde el diseño hasta su entrega definitiva bajo un estricto rigor técnico, cumplimiento de cronogramas y altos estándares de calidad.</p>
+                                <div class="f-contact">
+                                    <ul>
+                                    {% if site_mail or site_telefonos %}
+                                        <li>
+                                            <span class="icon"><img src="/{{ base_path ~ directory }}/img/icon/fot-icon1.png" alt="img"></span>
+                                             {% set telefono_limpio = site_telefonos|replace({'(': '', ')': '', ' ': '', '-': ''}) %}
+                                            <span>
+                                                {% if telefono_limpio %}
+                                                <a href="tel:tel:{{telefono_limpio}}"><strong>{{site_telefonos|trim}}</strong></a>
+                                                    <br>
+                                                {% endif %}
+                                                {% if site_mail %}
+                                                        <a href="mailto:{{site_mail}}"><strong>{{site_mail}}</strong></a>
+                                                {% endif %}
+                                            </span>
+                                        </li>
+
+                                        <li>
+    <span class="icon"><img src="/{{ base_path ~ directory }}/img/icon/fot-icon2.png" alt="img"></span>
+    {% if site_direcciones %}
+        {% set items = site_direcciones|split(',') %}
+        {% set cont = 0 %}
+        
+        {% for item in items %}
+            {# Limpiamos las comillas simples o dobles y los espacios sobrantes si los hay #}
+            {% set limpia = item|trim|replace({"'": '', '"': ''}) %}
+            
+            {# Si el texto tiene una flecha => podemos separar la ciudad del centro comercial #}
+            {% if '=>' in limpia %}
+                {% set partes = limpia|split('=>') %}
+                
+                {% if cont == 0 %}
+                    <span>{{ partes[0]|trim }}, {{ partes[1]|trim }}</span><br>
+                {% else %}
+                    <span style="margin-left: 56px;">{{ partes[0]|trim }}, {{ partes[1]|trim }}</span><br>
+                {% endif %}
+            {% else %}
+                <span>{{ limpia }}</span><br>
+            {% endif %}
+            
+            {# Incrementamos el contador en cada vuelta del bucle #}
+            {% set cont = cont + 1 %}
+        {% endfor %}
+    {% endif %}
+</li>
+                                    {% endif %}
+                                    </ul>
+
+                                </div>
+
+
+                            </div>
+                        </div>
+  {% endblock %}
+</div>
+<style>
+.footer-link ul li a::before {
+    content: "" !important;
+}
+</style>

@@ -1,0 +1,690 @@
+{#
+/**
+ * @file
+ * Theme override to display a block.
+ *
+ * Available variables:
+ * - plugin_id: The ID of the block implementation.
+ * - label: The configured label of the block if visible.
+ * - configuration: A list of the block's configuration values.
+ *   - label: The configured label for the block.
+ *   - label_display: The display settings for the label.
+ *   - provider: The module or other provider that provided this block plugin.
+ *   - Block plugin specific settings will also be stored here.
+ * - in_preview: Whether the plugin is being rendered in preview mode.
+ * - content: The content of this block.
+ * - attributes: array of HTML attributes populated by modules, intended to
+ *   be added to the main container tag of this template.
+ *   - id: A valid HTML ID and guaranteed unique.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ *
+ * @see template_preprocess_block()
+ */
+#}
+{%
+  set classes = [
+    'block',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+ 
+ 
+<section class="iv-location-section" id="invercom-ubicaciones">
+
+    <div >
+
+        
+
+        <!-- Mapa -->
+        <div class="iv-location-wrapper">
+
+            <div class="iv-location-map-header">
+                <div>
+                    <span class="iv-location-status"></span>
+                    <strong>Nuestras ubicaciones</strong>
+                </div>
+
+                <span id="iv-location-counter">
+                    Cargando ubicaciones...
+                </span>
+            </div>
+
+            <div id="iv-invercom-map"></div>
+
+            <div class="iv-location-footer">
+                <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    INVERCOM
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-map"></i>
+                    OpenStreetMap
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Listado de ubicaciones -->
+        <div class="iv-location-list" id="iv-location-list">
+
+            <!-- Se genera dinámicamente desde la API -->
+
+        </div>
+
+    </div>
+
+</section>
+<style>
+
+/* =====================================
+   UBICACIONES INVERCOM
+===================================== */
+
+.iv-location-section {
+    /*padding: 90px 0;*/
+    background: #ffffff;
+    width: 100%;
+}
+
+.iv-location-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.iv-location-subtitle {
+    color: #ff0000;
+    font-size: 16px;
+    font-weight: 600;
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.iv-location-heading h2 {
+    color: #171c24;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.iv-location-heading h2 span {
+    color: #ff0000;
+}
+
+.iv-location-heading p {
+    color: #777777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* CONTENEDOR MAPA */
+
+.iv-location-wrapper {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,.06);
+}
+
+/* CABECERA MAPA */
+
+.iv-location-map-header {
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.iv-location-map-header strong {
+    color: #171c24;
+    font-size: 15px;
+}
+
+.iv-location-status {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #ff0000;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+#iv-location-counter {
+    color: #888888;
+    font-size: 13px;
+}
+
+/* MAPA */
+
+#iv-invercom-map {
+    width: 100%;
+    height: 480px;
+    z-index: 1;
+    background: #f4f4f4;
+}
+
+/* PIE MAPA */
+
+.iv-location-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 25px;
+    color: #888888;
+    font-size: 12px;
+    border-top: 1px solid #eeeeee;
+}
+
+.iv-location-footer i {
+    color: #ff0000;
+    margin-right: 5px;
+}
+
+/* LISTADO */
+
+.iv-location-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.iv-location-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    transition: all .3s ease;
+}
+
+.iv-location-item:hover {
+    border-color: #ff0000;
+    box-shadow: 0 8px 25px rgba(0,0,0,.06);
+    transform: translateY(-4px);
+}
+
+.iv-location-item-icon {
+    min-width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff2f2;
+    color: #ff0000;
+    border-radius: 50%;
+}
+
+.iv-location-item h4 {
+    color: #171c24;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.iv-location-item p {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 10px;
+}
+
+.iv-location-item button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #ff0000;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* MARCADOR PERSONALIZADO */
+
+.iv-map-marker {
+    background: #ff0000;
+    color: #000;
+    width: 36px;
+    height: 36px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 3px solid #ffffff;
+    box-shadow: 0 3px 12px rgba(0,0,0,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.iv-map-marker i {
+    color: #000;
+    transform: rotate(45deg);
+    font-size: 14px;
+}
+
+/* POPUP */
+
+.iv-map-popup {
+    min-width: 190px;
+}
+
+.iv-map-popup strong {
+    display: block;
+    color: #171c24;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.iv-map-popup p {
+    color: #777777;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.iv-map-popup a {
+    color: #ff0000;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 991px) {
+
+    .iv-location-section {
+        padding: 70px 0;
+    }
+
+    .iv-location-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #iv-invercom-map {
+        height: 420px;
+    }
+
+}
+
+@media(max-width: 575px) {
+
+    .iv-location-section {
+        /*padding: 55px 15px;*/
+    }
+
+    .iv-location-heading h2 {
+        font-size: 30px;
+    }
+
+    .iv-location-heading p {
+        font-size: 14px;
+    }
+
+    .iv-location-list {
+        grid-template-columns: 1fr;
+    }
+
+    #iv-invercom-map {
+        height: 350px;
+    }
+
+    .iv-location-map-header {
+        padding: 15px;
+        flex-wrap: wrap;
+    }
+
+    .iv-location-footer {
+        padding: 12px 15px;
+    }
+
+}
+
+/* =====================================
+   MARCADOR INVERCOM - LEAFLET
+===================================== */
+
+.iv-invercom-custom-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.iv-marker-pin {
+    position: relative;
+    width: 54px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Círculo principal */
+.iv-marker-container {
+    position: relative;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    margin-top: 0;
+    background: #ffffff;
+    border: 3px solid #ff0000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* Logo */
+.iv-marker-logo {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Punta inferior */
+.iv-marker-pin::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 15px;
+    height: 15px;
+    left: 50%;
+    top: 38px;
+    transform: translateX(-50%) rotate(45deg);
+    background: #ffffff;
+    border-right: 3px solid #ff0000;
+    border-bottom: 3px solid #ff0000;
+}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+
+(function () {
+
+    function initInvercomMap() {
+
+        const mapElement = document.getElementById(
+            'iv-invercom-map'
+        );
+
+        if (!mapElement || mapElement.dataset.initialized) {
+            return;
+        }
+
+        mapElement.dataset.initialized = 'true';
+
+        // Inicializar mapa
+        const map = L.map('iv-invercom-map', {
+            scrollWheelZoom: false
+        }).setView([10.3910, -75.4794], 12);
+
+        // OpenStreetMap
+        L.tileLayer(
+            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                attribution: '&copy; OpenStreetMap contributors',
+                maxZoom: 19
+            }
+        ).addTo(map);
+
+        const invercomIcon = L.divIcon({
+    className: 'iv-invercom-custom-marker',
+    html: `
+        <div class="iv-marker-pin">
+            <div class="iv-marker-container">
+                <img
+                    src="/themes/custom/invercomsubtheme/customfiles/img/logo/minilogo.png"
+                    alt="INVERCOM"
+                    class="iv-marker-logo"
+                >
+            </div>
+        </div>
+    `,
+    iconSize: [54, 64],
+    iconAnchor: [27, 64],
+    popupAnchor: [0, -64]
+});
+
+        const bounds = [];
+
+        const listElement = document.getElementById(
+            'iv-location-list'
+        );
+
+        const counter = document.getElementById(
+            'iv-location-counter'
+        );
+
+        // Consultar API
+        fetch('/api/ubicaciones', {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json'
+            }
+        })
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error('Error consultando ubicaciones');
+            }
+
+            return response.json();
+
+        })
+
+        .then(data => {
+
+            if (!Array.isArray(data)) {
+                throw new Error('Respuesta de API inválida');
+            }
+
+            let validLocations = 0;
+
+            data.forEach((location, index) => {
+
+                // Extraer coordenadas del campo LatLong
+                const latLong = String(
+                    location.LatLong || ''
+                ).trim();
+
+                // Separar latitud y longitud
+                const coordinates = latLong.split(',');
+
+                if (coordinates.length !== 2) {
+                    console.warn(
+                        'Formato de coordenadas incorrecto:',
+                        location
+                    );
+                    return;
+                }
+
+                const lat = parseFloat(coordinates[0].trim());
+                const lng = parseFloat(coordinates[1].trim());
+
+                // Validar coordenadas
+                if (
+                    !Number.isFinite(lat) ||
+                    !Number.isFinite(lng) ||
+                    lat < -90 || lat > 90 ||
+                    lng < -180 || lng > 180 ||
+                    (lat === 0 && lng === 0)
+                ) {
+                    console.warn(
+                        'Coordenadas inválidas:',
+                        location
+                    );
+                    return;
+                }
+
+                validLocations++;
+
+                const ciudad = location.Ciudad ||
+                    'Ubicación INVERCOM';
+
+                const direccion = location.Direccion ||
+                    'Dirección no disponible';
+
+                // Crear marcador
+                const marker = L.marker(
+                    [lat, lng],
+                    {
+                        icon: invercomIcon
+                    }
+                ).addTo(map);
+
+                // Ventana emergente
+                marker.bindPopup(`
+                    <div class="iv-map-popup">
+
+                        <strong>${escapeHTML(ciudad)}</strong>
+
+                        <p>${escapeHTML(direccion)}</p>
+
+                        <a
+                            href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Cómo llegar →
+
+                        </a>
+
+                    </div>
+                `);
+
+                bounds.push([lat, lng]);
+
+                // Crear tarjeta de ubicación
+                const item = document.createElement('div');
+
+                item.className = 'iv-location-item';
+
+                item.innerHTML = `
+                    <div class="iv-location-item-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <h4>${escapeHTML(ciudad)}</h4>
+
+                        <p>${escapeHTML(direccion)}</p>
+
+                        <button type="button">
+                            Ver en el mapa →
+                        </button>
+                    </div>
+                `;
+
+                // Centrar mapa al seleccionar ubicación
+                item.querySelector('button').addEventListener(
+                    'click',
+                    function () {
+
+                        map.flyTo([lat, lng], 17);
+
+                        marker.openPopup();
+
+                    }
+                );
+
+                listElement.appendChild(item);
+
+            });
+
+            // Actualizar contador
+            counter.textContent =
+                validLocations + ' ubicaciones disponibles';
+
+            // Ajustar zoom según los marcadores
+            if (bounds.length === 1) {
+
+                map.setView(bounds[0], 16);
+
+            } else if (bounds.length > 1) {
+
+                map.fitBounds(bounds, {
+                    padding: [50, 50],
+                    maxZoom: 15
+                });
+
+            } else {
+
+                counter.textContent =
+                    'No hay ubicaciones válidas';
+
+                listElement.innerHTML = `
+                    <p>No se encontraron ubicaciones para mostrar.</p>
+                `;
+
+            }
+
+            // Actualizar dimensiones del mapa
+            setTimeout(() => {
+                map.invalidateSize();
+            }, 200);
+
+        })
+
+        .catch(error => {
+
+            console.error('INVERCOM MAP:', error);
+
+            counter.textContent =
+                'No fue posible cargar las ubicaciones';
+
+            listElement.innerHTML = `
+                <p>No se pudieron cargar las ubicaciones.</p>
+            `;
+
+        });
+
+        // Protección de contenido recibido desde API
+        function escapeHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, char => {
+
+                return {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#039;'
+                }[char];
+
+            });
+
+        }
+
+    }
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            initInvercomMap
+        );
+
+    } else {
+
+        initInvercomMap();
+
+    }
+
+})();
+
+
+</script>

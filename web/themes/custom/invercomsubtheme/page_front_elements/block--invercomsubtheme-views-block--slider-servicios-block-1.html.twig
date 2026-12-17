@@ -1,0 +1,92 @@
+{#
+/**
+ * @file
+ * Theme override to display a block.
+ */
+#}
+{%
+  set classes = [
+    'block',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+
+  <!-- Estructura base limpia donde el JS inyectará los títulos y el slider dinámico -->
+  <section class="courses pt-120 pb-120 p-relative fix">
+      <div class="animations-01"><img src="/themes/custom/invercomsubtheme/img/bg/an-img-03.png" alt="an-img-01"></div>
+      <div class="container" id="services_area">
+          <!-- El contenido se renderiza dinámicamente mediante JavaScript -->
+      </div>
+  </section>
+</div>
+
+<style>
+/* ==========================================
+   Igualar alturas para Slick Slider (Servicios)
+   ========================================== */
+
+/* 1. Forzamos que el track y la lista de slick ocupen todo el alto y estiren los elementos */
+.class-active .slick-list,
+.class-active .slick-track {
+  display: flex !important;
+  align-items: stretch !important;
+  height: 100% !important;
+}
+
+/* 2. Cada diapositiva (slide) actúa como columna flexible */
+.class-active .slick-slide {
+  display: flex !important;
+  height: auto !important; /* Permite que slick gestione el ancho pero respete el alto del flex */
+}
+
+/* Contenedor interno del slide para que ocupe todo el alto de la celda */
+.class-active .slick-slide > div {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  width: 100%;
+}
+
+/* 3. La caja principal de la tarjeta se estira al 100% */
+.class-active .services-box {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  margin-bottom: 0 !important; /* El margen lo manejamos fuera para evitar desfases en el slider */
+}
+
+/* 4. El contenedor interno de la tarjeta */
+.class-active .sr-contner {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  height: 100% !important;
+}
+
+/* 5. El área de texto se divide para empujar el contenido */
+.class-active .services-box .text {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+/* 6. El título ocupa el espacio flexible */
+.class-active .services-box .text h3 {
+  flex: 1 1 auto !important;
+  margin-bottom: 15px !important;
+}
+
+/* 7. Anclamos el botón "Leer Más" siempre al fondo de forma uniforme */
+.class-active .services-box .text .readmore {
+  margin-top: auto !important;
+  display: inline-block;
+}
+</style>

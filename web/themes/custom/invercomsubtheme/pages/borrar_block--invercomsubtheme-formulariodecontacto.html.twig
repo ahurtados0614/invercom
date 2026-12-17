@@ -1,0 +1,158 @@
+{#
+/**
+ * @file
+ * Theme override to display a block.
+ *
+ * Available variables:
+ * - plugin_id: The ID of the block implementation.
+ * - label: The configured label of the block if visible.
+ * - configuration: A list of the block's configuration values.
+ *   - label: The configured label for the block.
+ *   - label_display: The display settings for the label.
+ *   - provider: The module or other provider that provided this block plugin.
+ *   - Block plugin specific settings will also be stored here.
+ * - in_preview: Whether the plugin is being rendered in preview mode.
+ * - content: The content of this block.
+ * - attributes: array of HTML attributes populated by modules, intended to
+ *   be added to the main container tag of this template.
+ *   - id: A valid HTML ID and guaranteed unique.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ *
+ * @see template_preprocess_block()
+ */
+#}
+{%
+  set classes = [
+    'block',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2 id="custom_title_page" style="display:none;">{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+
+  <!-- contact-area -->
+            <section id="contact" class="contact-area after-none contact-bg pt-120 pb-120 p-relative fix">
+                <div class="animations-09"><img src="img/bg/ani-contact.png" alt="an-img-01"></div>
+                <div class="container">
+             
+					<div class="row">
+						
+                         <div class="col-12">
+                            <div class="contact-bg">      
+                                <form action="https://htmldemo.zcubethemes.com/zmill/mail.php" method="post" class="contact-form">
+                                    <div class="row">
+                                    <div class="col-12">
+                                        <div class="contact-field p-relative c-name mb-20">    
+                                            <i class="fas fa-user"></i>
+                                            <input type="text" id="firstn" name="firstn" placeholder="First Name" required>
+                                        </div>                               
+                                    </div>
+
+                                    <div class="col-12">                               
+                                        <div class="contact-field p-relative c-subject mb-20">     
+                                            <i class="fas fa-envelope-open"></i>
+                                            <input type="text" id="email" name="email" placeholder="info@" required>
+                                        </div>
+                                    </div>		
+                                     <div class="col-lg-12">
+                                        <div class="contact-field p-relative c-name mb-20">    
+                                            <input type="text" id="subject" name="Subject" placeholder="Subject">
+                                        </div>                               
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="contact-field p-relative c-message mb-30">      
+                                            <i class="fas fa-pencil"></i>
+                                            <textarea name="message" id="message" cols="30" rows="5" placeholder="Write comments"></textarea>
+                                        </div>
+                                        <div class="slider-btn">                                          
+                                                    <button class="btn ss-btn" data-animation="fadeInRight" data-delay=".8s">Submit Request <i class="fal fa-long-arrow-right"></i></button>				
+                                                </div>                             
+                                    </div>
+                                    </div>
+                            </form>                            
+                            </div>    
+                        
+						</div>
+						</div>                                  
+                </div>
+               
+            </section>
+            <!-- contact-area-end -->
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const customTitle = document.getElementById('custom_title_page');
+
+    if (!customTitle) return;
+
+    const title = customTitle.innerHTML;
+
+    ['title_active', 'main_title_active'].forEach(id => {
+      const element = document.getElementById(id);
+
+      if (element) {
+        element.innerHTML = title;
+      }
+    });
+  });
+</script>
+<style>
+
+/* Contenedor */
+.contact-field {
+    position: relative;
+}
+
+/* Iconos a la derecha */
+.contact-field > svg,
+.contact-field > i {
+    position: absolute;
+    right: 18px;
+    left: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #777;
+    font-size: 15px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Inputs */
+.contact-field input {
+    padding-left: 15px !important;
+    padding-right: 45px !important;
+}
+
+/* Textarea */
+.contact-field textarea {
+    padding: 15px 45px 15px 15px !important;
+    resize: vertical;
+}
+
+/* Icono del textarea */
+.contact-field.c-message > svg,
+.contact-field.c-message > i {
+    top: 20px;
+    right: 18px;
+    transform: none;
+}
+
+/* Responsive */
+@media (max-width: 575px) {
+    .contact-field > svg,
+    .contact-field > i {
+        right: 15px;
+    }
+}
+
+</style>

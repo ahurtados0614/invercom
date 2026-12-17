@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Theme override to display a block.
+ * ...
+ */
+#}
+{%
+  set classes = [
+    'block',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {% block content %}
+    <!-- brand-area -->
+    <div class="brand-area pt-30">
+        <!-- Texto introductorio sugerido -->
+        <div class="row justify-content-center mb-35">
+            <div class="col-xl-8 text-center">
+                <h5>
+                  <i class="fa-light fa-invercom-windows"></i> Organizaciones e instituciones que confían en nosotros
+                </h5>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row brand-active" id="content_clien_slider">
+                <!-- Los items se inyectarán aquí mediante JavaScript -->
+            </div>
+        </div>
+    </div>
+    <!-- brand-area-end -->
+  {% endblock %}
+</div>
+
